@@ -50,7 +50,7 @@ Parameters:
 
 ## Sample Configuration
 
-[[https://github.com/srujun/stream-bench.wiki/blob/master/images/workload_example.png]]
+[[images/workload_example.png]]
 
     {
         "sources": [
