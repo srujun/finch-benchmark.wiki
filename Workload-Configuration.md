@@ -16,21 +16,28 @@ Use this to define properties about source streams. Each message will be generat
 
 ### Filter
 Input: 1 stream
+
 Output: 1 stream
+
 Parameters:
  - `p`: probability of dropping the message (uniformly distributed)
 
 ### Split
 Input: 1 stream
+
 Output: n streams
+
 Parameters:
  - `n`: number of output streams
  - `ratio`: ratio of output message size to input message size
 
 ### Map (change size or rate)
 Can use this transformation to change the stream size
+
 Input: 1 stream
+
 Output: 1 stream
+
 Parameters:
  - `ratio`: ratio of output message size to input message size
  - `rate_dist`: distribution of messages per second, currently only [`UniformIntegerDistribution`](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/distribution/UniformIntegerDistribution.html)
@@ -43,10 +50,22 @@ need to define...
 
 ### Count
 Group messages by keys and set value to count of similar keys
+
 Input: 1 stream
+
 Output: 1 stream
+
 Parameters:
  - need to define...
+
+### Aggregation
+need to define...
+
+### Windowed Operation
+need to define...
+
+### Joins
+need to define...
 
 ## Sample Configuration
 
