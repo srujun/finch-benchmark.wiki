@@ -85,11 +85,28 @@ Parameters:
                 "operator": "split",
                 "input": "t1",
                 "params": {
-                    "n": 3
+                    "n": 2,
+                    "ratio": 0.5
                 }
             },
             "t3": {
-
+                "operator": "filter",
+                "input": "t2#1",
+                "params": {
+                    "p": 0.75
+                }
+            },
+            "t4": {
+                "operator": "map",
+                "input": "t2#2",
+                "params": {
+                    "ratio": 0.5,
+                    "rate_dist": "org.apache.commons.math4.distribution.UniformIntegerDistribution",
+                    "rate_dist_params": {
+                        "lower": 100,
+                        "upper": 100
+                    }
+                }
             }
         }
     }
