@@ -72,9 +72,8 @@ need to define...
 [[images/workload_example.png]]
 
     {
-        "sources": [
-            {
-                "name": "s1",
+        "sources": {
+            "s1": {
                 "num_keys": 10,
                 "key_dist": "org.apache.commons.math4.distribution.ZipfDistribution",
                 "key_dist_params": {
@@ -91,7 +90,7 @@ need to define...
                     "upper": 100
                 }
             }
-        ],
+        },
         "transformations": {
             "t1": {
                 "operator": "filter",
