@@ -74,9 +74,9 @@ need to define...
     {
         "sources": {
             "s1": {
-                "num_keys": 10,
                 "key_dist": "org.apache.commons.math4.distribution.ZipfDistribution",
                 "key_dist_params": {
+                    "num_keys": 10,
                     "exponent": 1.2
                 },
                 "msg_dist": "org.apache.commons.math4.distribution.UniformIntegerDistribution",
