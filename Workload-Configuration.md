@@ -12,6 +12,16 @@ Use this to define properties about source streams. Each message will be generat
  - `rate_dist`: distribution of messages per second, currently only [`UniformIntegerDistribution`](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/distribution/UniformIntegerDistribution.html)
  - `rate_dist_params`: params supplied to the distribution class
 
+## Transformations
+
+Each transformation specifies the following information:
+ - `input`: the name of the source/transformation that this transformation uses as its input
+ - `operator`: the type of transformation to run, either a `String` or the fully qualified class name of the operator
+ - `params`: parameters used by the operator function, described below
+ - `cpu_load`: a double value between 0.0 and 1.0 representing how much load to put on the CPU (default 0.0)
+ - `mem_load`: need to define... (default 0.0)
+ - `disk_load`: need to define... (default 0.0)
+
 ## Stateless Transformations
 
 ### Filter
@@ -31,8 +41,8 @@ Parameters:
  - `n`: number of output streams
  - `ratio`: ratio of output message size to input message size
 
-### Map (change size or rate)
-Can use this transformation to change the stream size
+### Modify
+Use to transform the message rate and/or set a ratio between ouput message size to input message size
 
 Input: 1 stream
 
@@ -74,9 +84,9 @@ need to define...
     {
         "sources": {
             "s1": {
+                "num_keys": 10,
                 "key_dist": "org.apache.commons.math4.distribution.ZipfDistribution",
                 "key_dist_params": {
-                    "num_keys": 10,
                     "exponent": 1.2
                 },
                 "msg_dist": "org.apache.commons.math4.distribution.UniformIntegerDistribution",
