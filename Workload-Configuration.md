@@ -9,15 +9,15 @@ Use this to define properties about source streams. Each message will be generat
  - `key_dist_params`: params supplied to the distribution class
  - `msg_dist`: distribution of message length, currently only [`UniformIntegerDistribution`](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/distribution/UniformIntegerDistribution.html)
  - `msg_dist_params`: params supplied to the distribution class
- - `rate_dist`: distribution of messages per second, currently only [`UniformIntegerDistribution`](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/distribution/UniformIntegerDistribution.html)
- - `rate_dist_params`: params supplied to the distribution class
+ - `rate`: rate of messages produced per second
 
 ## Transformations
 
 Each transformation specifies the following information:
- - `input`: the name of the source/transformation that this transformation uses as its input
+ - `input`: if 1-to-n transformation, the name of the source/transformation that this transformation uses
+ - `inputs`: if m-to-n transformation, list of input sources/transformations that this transformation uses
  - `operator`: the type of transformation to run, either a `String` or the fully qualified class name of the operator
- - `params`: parameters used by the operator function, described below
+ - `params`: parameters used by the operator function, described in the section below
  - `cpu_load`: a double value between 0.0 and 1.0 representing how much load to put on the CPU (default 0.0)
  - `mem_load`: need to define... (default 0.0)
  - `disk_load`: need to define... (default 0.0)
@@ -25,33 +25,30 @@ Each transformation specifies the following information:
 ## Stateless Transformations
 
 ### Filter
-Input: 1 stream
-
-Output: 1 stream
+1-to-1 transformation to remove messages from incoming stream
 
 Parameters:
- - `p`: probability of dropping the message (uniformly distributed)
+ - `p`: probability of dropping the message (`0 <= p < 1`)
 
 ### Split
-Input: 1 stream
-
-Output: n streams
+1-to-n transformation that sends the input stream to `n` output streams. If `ratio` is `1` or unspecified, the input stream messages are copied to respective the output streams.
 
 Parameters:
  - `n`: number of output streams
  - `ratio`: ratio of output message size to input message size
 
 ### Modify
-Use to transform the message rate and/or set a ratio between ouput message size to input message size
-
-Input: 1 stream
-
-Output: 1 stream
+1-to-1 transformation to change the size of individual messages or the rate of messages passing in a stream.
 
 Parameters:
- - `ratio`: ratio of output message size to input message size
- - `rate_dist`: distribution of messages per second, currently only [`UniformIntegerDistribution`](http://commons.apache.org/proper/commons-math/apidocs/org/apache/commons/math4/distribution/UniformIntegerDistribution.html)
- - `rate_dist_params`: params supplied to the distribution class
+ - `size_ratio`: ratio of output message size to input message size
+ - `rate_ratio`: ratio of messages output per input message (`1` implies that the rate is the same)
+
+### Merge
+n-to-1 transformation that simply takes messages from all the input streams and sends it to a single output stream.
+
+Parameters:
+none
 
 ### GroupBy
 need to define...
@@ -59,11 +56,7 @@ need to define...
 ## Stateful Transformations
 
 ### Count
-Group messages by keys and set value to count of similar keys
-
-Input: 1 stream
-
-Output: 1 stream
+1-to-1 transformation that groups messages by keys and set value to count of similar keys.
 
 Parameters:
  - need to define...
@@ -94,11 +87,7 @@ need to define...
                     "lower": 100,
                     "upper": 1000
                 },
-                "rate_dist": "org.apache.commons.math4.distribution.UniformIntegerDistribution",
-                "rate_dist_params": {
-                    "lower": 100,
-                    "upper": 100
-                }
+                "rate": 10
             }
         },
         "transformations": {
@@ -116,25 +105,20 @@ need to define...
                     "n": 2,
                     "ratio": 0.5
                 },
-                "outputs": ["t2#1", "t2#2"]
+                "outputs": ["t2__1", "t2__2"]
             },
             "t3": {
                 "operator": "filter",
-                "input": "t2#1",
+                "input": "t2__1",
                 "params": {
                     "p": 0.75
                 }
             },
             "t4": {
-                "operator": "map",
-                "input": "t2#2",
+                "operator": "modify",
+                "input": "t2__2",
                 "params": {
-                    "ratio": 0.5,
-                    "rate_dist": "org.apache.commons.math4.distribution.UniformIntegerDistribution",
-                    "rate_dist_params": {
-                        "lower": 100,
-                        "upper": 100
-                    }
+                    "rate_ratio": 0.5
                 }
             }
         }
