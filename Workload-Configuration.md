@@ -115,7 +115,8 @@ need to define...
                 "params": {
                     "n": 2,
                     "ratio": 0.5
-                }
+                },
+                "outputs": ["t2#1", "t2#2"]
             },
             "t3": {
                 "operator": "filter",
