@@ -121,7 +121,10 @@ need to define...
                     "rate_ratio": 0.5
                 }
             }
-        }
+        },
+        "sinks": [
+            "t3", "t4"
+        ]
     }
 
 ## Reference
