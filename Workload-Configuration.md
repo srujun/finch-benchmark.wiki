@@ -66,7 +66,10 @@ need to define...
 need to define...
 
 ### Joins
-need to define...
+Join **2** streams into a single output stream based on key-matches. The output message value is the concatenation of the two messages.
+
+Parameters:
+ - `ttl`: time-to-live for received messages that have not yet joined with another message. Value should be a string formatted as `"<integer><unit>"` where `unit` is one of `[ms, s, m]`. Examples: `"2s"`, `"350ms"`, etc.
 
 ## Sample Configuration
 
