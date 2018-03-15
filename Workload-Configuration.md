@@ -48,7 +48,7 @@ n-to-1 transformation that simply takes messages from all the input streams and 
 Parameters:
 none
 
-## GroupBy
+## Parition/GroupBy
 need to define...
 
 # Stateful Transformations
@@ -63,15 +63,16 @@ Parameters:
 ## Windowed operations
 Various types of window-based operations
 Window types:
- - sliding
- - tumbling
- - session
+ - **tumbling**: non-overlapping, fixed size and contiguous intervals
+ - **session**: messages are grouped into a session defined by a `sessionGap`. Session is closed and results are emitted if no new messages arrive for the window for the gap duration.
+ - sliding: currently unsupported
 
-### Accumulation
-need to define...
-
-### Aggregation
-need to define...
+Parameters:
+ - `type`: either `tumbling` or `session`
+ - `duration`: the window duration. Value should be a string formatted as `"<integer><unit>"` where `unit` is one of `[ms, s, m]`. Examples: `"2s"`, `"350ms"`, etc.
+ - `is_keyed`: boolean, currently defaults to `true`
+ - `trigger`: currently unsupported
+ - `accumulation`: currently unsupported
 
 # Sample Configuration
 
